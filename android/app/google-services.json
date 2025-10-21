@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "78540161209",
+    "project_id": "chatt-6f27e",
+    "storage_bucket": "chatt-6f27e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78540161209:android:67852baec8d79cde855b68",
+        "android_client_info": {
+          "package_name": "com.darkbyte.zingo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB82a5WBud9APIzIduOMv_f5wnRqdmYkz8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78540161209:android:83705ea188f9b38e855b68",
+        "android_client_info": {
+          "package_name": "com.example.zingo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB82a5WBud9APIzIduOMv_f5wnRqdmYkz8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
