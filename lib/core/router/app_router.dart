@@ -10,6 +10,7 @@ import '../../features/calls/screens/call_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../../features/invite/invite_screen.dart';
 import '../../features/contacts/screens/sync_contacts_screen.dart';
+import '../../features/contacts/screens/contacts_list_screen.dart';
 import '../services/storage_service.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -86,6 +87,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/sync-contacts',
         builder: (context, state) => const SyncContactsScreen(),
+      ),
+      GoRoute(
+        path: '/contacts',
+        builder: (context, state) => const ContactsListScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

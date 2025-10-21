@@ -1,0 +1,96 @@
+name: Build and Release APK
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+        
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+        
+    - name: Install dependencies
+      run: flutter pub get
+      
+    - name: Build APK
+      run: flutter build apk --release --split-per-abi
+      
+    - name: Build App Bundle
+      run: flutter build appbundle --release
+      
+    - name: Get version
+      id: version
+      run: echo "::set-output name=version::$(date +'%Y.%m.%d-%H%M')"
+      
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ steps.version.outputs.version }}
+        release_name: Zingo v${{ steps.version.outputs.version }}
+        body: |
+          🔥 Zingo WhatsApp Clone
+          
+          📱 Download APK below:
+          - **app-release.apk** - Universal APK (recommended)
+          - **app-arm64-v8a-release.apk** - For modern Android devices
+          - **app-armeabi-v7a-release.apk** - For older devices
+          - **app-x86_64-release.apk** - For emulators
+          
+          ✨ Features:
+          - Real-time messaging
+          - Contact sync
+          - Voice & video calls
+          - End-to-end encryption ready
+          - Beautiful matte black UI
+        draft: false
+        prerelease: false
+        
+    - name: Upload Universal APK
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: build/app/outputs/flutter-apk/app-release.apk
+        asset_name: app-release.apk
+        asset_content_type: application/vnd.android.package-archive
+        
+    - name: Upload ARM64 APK
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+        asset_name: app-arm64-v8a-release.apk
+        asset_content_type: application/vnd.android.package-archive
+        
+    - name: Upload App Bundle
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: build/app/outputs/bundle/release/app-release.aab
+        asset_name: app-release.aab
+        asset_content_type: application/octet-stream

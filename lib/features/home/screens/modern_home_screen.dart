@@ -363,18 +363,37 @@ class _ModernHomeScreenState extends ConsumerState<ModernHomeScreen>
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
-          ElevatedButton.icon(
-            onPressed: () => context.push('/sync-contacts'),
-            icon: const Icon(Icons.sync, color: Colors.black),
-            label: const Text('SYNC CONTACTS'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF00FF88),
-              foregroundColor: Colors.black,
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton.icon(
+                onPressed: () => context.push('/sync-contacts'),
+                icon: const Icon(Icons.sync, color: Colors.black),
+                label: const Text('SYNC NOW'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF00FF88),
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
               ),
-            ),
+              const SizedBox(width: 16),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/contacts'),
+                icon: const Icon(Icons.people, color: Color(0xFF00FF88)),
+                label: const Text('VIEW ALL'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF00FF88),
+                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                  side: const BorderSide(color: Color(0xFF00FF88)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

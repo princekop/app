@@ -7,7 +7,10 @@ final chatProvider = FutureProvider<List<ChatModel>>((ref) async {
   
   try {
     final response = await apiService.getChats();
-    return (response['chats'] as List)
+    final chats = response['chats'];
+    if (chats == null) return [];
+    
+    return (chats as List)
         .map((json) => ChatModel.fromJson(json))
         .toList();
   } catch (e) {

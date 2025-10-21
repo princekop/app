@@ -4,9 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 /// 📲 Invite Service - Share Zingo with friends
 class InviteService {
   static const String appName = 'Zingo';
-  // 🔥 REAL APK DOWNLOAD LINK - Update this with your actual hosting URL
-  static const String downloadUrl = 'https://github.com/YourUsername/zingo/releases/latest/download/zingo.apk';
-  static const String websiteUrl = 'https://zingo-app.web.app'; // Firebase Hosting URL
+  // 🔥 REAL APK DOWNLOAD LINK - Auto-updated via GitHub Actions
+  static const String downloadUrl = 'https://github.com/princekop/app/releases/latest/download/app-release.apk';
+  static const String websiteUrl = 'https://github.com/princekop/app/releases';
   
   /// Generate invite message with real download link
   String _getInviteMessage() {
